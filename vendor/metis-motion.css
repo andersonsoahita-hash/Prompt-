@@ -1,0 +1,24 @@
+/* Couche de mouvement de Métis : n'agit que si le script de mouvement se charge (classe .mo sur <html>). */
+
+/* Titre découpé par mots : chaque mot monte depuis un masque */
+.mw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.mi{display:inline-block;will-change:transform}
+
+/* Barre de progression de lecture, sous la barre du haut */
+#sp{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;z-index:25;pointer-events:none;background:var(--btn);transform:scaleX(0);transform-origin:0 50%}
+
+/* Reflet qui passe sur le bouton principal de l'accueil */
+.mo .cta .btn{position:relative;overflow:hidden;isolation:isolate}
+.mo .cta .btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.42) 50%,transparent 62%);transform:translateX(-130%);animation:mshine 5.5s ease-in-out 2.2s infinite}
+@keyframes mshine{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+
+/* Lumière qui suit le pointeur sur les cartes (souris seulement) */
+@media (hover:hover) and (pointer:fine){
+  .mo .pc,.mo .goal{background-image:radial-gradient(240px circle at var(--mx,-400px) var(--my,-400px),color-mix(in srgb,var(--c) 24%,transparent),transparent 70%),linear-gradient(160deg,color-mix(in srgb,var(--c) 9%,var(--surface)),var(--surface) 55%)}
+  .mo .card,.mo .method{background-image:radial-gradient(260px circle at var(--mx,-400px) var(--my,-400px),color-mix(in srgb,var(--a) 16%,transparent),transparent 70%)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #sp{display:none}
+  .mo .cta .btn::after{animation:none;opacity:0}
+}
